@@ -3,6 +3,9 @@ node_modules/
 dist/
 .vite/
 *.local
+src/COMMANDS.md
+src/README.md
+
 
 # Rust / Tauri
 target/

@@ -1,23 +1,15 @@
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+use crate::config::file_config;
+mod config;
+mod nyx_utils;
 
-use serde::Serialize;
-
-#[derive(Serialize)]
-struct ServerReport {
-    server_name: String,
-    status: String,
-}
-
-#[tauri::command]
-fn get_server_report() -> Result<ServerReport, String> {
-    Ok(ServerReport {
-        server_name: "tachyon11.aternos.me".to_string(),
-        status: "Offline".to_string(),
-    })
-}
 
 pub fn run() {
-    tauri::Builder::default()
+    tauri::Builder::default().setup(|_app| {
+        file_config::startup_config();
+
+        Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

@@ -31,3 +31,4 @@ tokio = { version = "1", features = ["fs", "io-util", "macros", "process", "rt-m
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 uuid = { version = "1", features = ["serde", "v4"] }
+dirs = "5.0"
