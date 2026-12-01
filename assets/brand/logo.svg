@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="NyxFriends logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141726" />
+      <stop offset="1" stop-color="#07080c" />
+    </linearGradient>
+    <linearGradient id="moon" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0" stop-color="#c4b5fd" />
+      <stop offset="0.5" stop-color="#8b5cf6" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.12" />
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="1024" height="1024" fill="black" />
+      <circle cx="500" cy="512" r="292" fill="white" />
+      <circle cx="642" cy="448" r="256" fill="black" />
+    </mask>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)" />
+  <rect x="26" y="26" width="972" height="972" rx="204" fill="none" stroke="url(#edge)" stroke-width="8" />
+
+  <circle cx="500" cy="512" r="292" fill="url(#moon)" mask="url(#crescent)" />
+
+  <rect x="704" y="264" width="56" height="56" rx="14" fill="#22d3ee" opacity="0.95" />
+  <rect x="798" y="352" width="40" height="40" rx="10" fill="#67e8f9" opacity="0.68" />
+  <rect x="716" y="414" width="28" height="28" rx="7" fill="#a5f3fc" opacity="0.42" />
+</svg>
