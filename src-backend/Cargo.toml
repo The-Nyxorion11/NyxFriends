@@ -8,6 +8,7 @@ repository.workspace = true
 description = "NyxFriends desktop application and local Minecraft server host"
 default-run = "nyx-friends"
 
+
 [lib]
 name = "nyx_friends_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]

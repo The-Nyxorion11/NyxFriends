@@ -7,7 +7,8 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 authors = ["NyxFriends contributors"]
-repository = "https://github.com/nyxfriends/nyxfriends"
+repository = "https://github.com/The-Nyxorion11/NyxFriends"
+
 
 [profile.dev]
 incremental = true
