@@ -1,21 +1,122 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080c" />
+    <meta name="theme-color" content="#120e1c" />
     <meta
       name="description"
       content="NyxFriends is a free, unrestricted way to host Minecraft servers from your own computer."
     />
     <title>NyxFriends</title>
-    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <h1>NyxFriends</h1>
-    <button id="btn-test" type="button">Probar backend</button>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb ambient-orb-a"></span>
+      <span class="ambient-orb ambient-orb-b"></span>
+      <span class="ambient-orb ambient-orb-c"></span>
+      <span class="ambient-grid"></span>
+    </div>
 
-    <script src="./src/main.js"></script>
+    <div class="app-shell" id="app-shell">
+      <div class="sidebar-scrim" data-action="close-sidebar" aria-hidden="true"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#/servers" aria-label="NyxFriends home">
+          <img class="brand-mark" src="./assets/logo.svg" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>NyxFriends</strong>
+            <small>Minecraft host</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Workspace">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item" href="#/servers" data-nav="servers">
+            <span class="icon" data-icon="servers" data-size="18"></span>
+            <span>Servers</span>
+            <span class="nav-badge" id="nav-server-count" hidden>0</span>
+          </a>
+          <a class="nav-item" href="#/servers/new" data-nav="create">
+            <span class="icon" data-icon="plus" data-size="18"></span>
+            <span>New server</span>
+          </a>
+
+          <p class="nav-label">Host</p>
+          <a class="nav-item" href="#/settings" data-nav="settings">
+            <span class="icon" data-icon="settings" data-size="18"></span>
+            <span>App settings</span>
+          </a>
+          <button class="nav-item" type="button" data-action="open-api">
+            <span class="icon" data-icon="code" data-size="18"></span>
+            <span>API reference</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="host-card" id="host-card" data-state="checking">
+            <div class="host-card-top">
+              <span class="status-dot" id="host-dot"></span>
+              <span class="host-label" id="host-label">Checking host</span>
+            </div>
+            <p class="host-detail" id="host-detail">Looking for the local host engine.</p>
+            <button class="host-card-action" type="button" data-action="host-details">
+              Diagnostics
+              <span class="icon" data-icon="chevron-right" data-size="14"></span>
+            </button>
+          </div>
+          <div class="sidebar-meta">
+            <span id="app-version">NyxFriends</span>
+            <span class="sidebar-meta-dot" aria-hidden="true"></span>
+            <span>MIT</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="app-body">
+        <header class="topbar">
+          <button class="icon-btn sidebar-toggle" type="button" data-action="toggle-sidebar" aria-label="Toggle navigation">
+            <span class="icon" data-icon="menu" data-size="20"></span>
+          </button>
+
+          <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item">Servers</span>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="search-trigger" type="button" data-action="open-search">
+              <span class="icon" data-icon="search" data-size="16"></span>
+              <span class="search-trigger-label">Search servers</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <div class="host-status" id="topbar-host" data-state="checking" title="Local host engine">
+              <span class="status-dot"></span>
+              <span class="host-status-label">Local host</span>
+            </div>
+            <a class="btn btn-primary btn-sm topbar-create" href="#/servers/new">
+              <span class="icon" data-icon="plus" data-size="16"></span>
+              <span>New server</span>
+            </a>
+          </div>
+        </header>
+
+        <main class="view" id="view" tabindex="-1">
+          <div class="boot-screen">
+            <img src="./assets/logo.svg" alt="" width="56" height="56" />
+            <div class="boot-spinner" aria-hidden="true"></div>
+            <p>Starting NyxFriends…</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <div id="drawer-root"></div>
+
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>
