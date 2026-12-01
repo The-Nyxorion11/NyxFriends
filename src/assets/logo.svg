@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="NyxFriends logo">
+  <defs>
+    <linearGradient id="nyx-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1529" />
+      <stop offset="1" stop-color="#0c0914" />
+    </linearGradient>
+    <linearGradient id="nyx-moon" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0" stop-color="#e9d5ff" />
+      <stop offset="0.5" stop-color="#9d4edd" />
+      <stop offset="1" stop-color="#2ec4b6" />
+    </linearGradient>
+    <linearGradient id="nyx-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b56eff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#2ec4b6" stop-opacity="0.16" />
+    </linearGradient>
+    <mask id="nyx-crescent">
+      <rect width="1024" height="1024" fill="black" />
+      <circle cx="500" cy="512" r="292" fill="white" />
+      <circle cx="642" cy="448" r="256" fill="black" />
+    </mask>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#nyx-bg)" />
+  <rect x="26" y="26" width="972" height="972" rx="204" fill="none" stroke="url(#nyx-edge)" stroke-width="8" />
+
+  <circle cx="500" cy="512" r="292" fill="url(#nyx-moon)" mask="url(#nyx-crescent)" />
+
+  <rect x="704" y="264" width="56" height="56" rx="14" fill="#2ec4b6" opacity="0.95" />
+  <rect x="798" y="352" width="40" height="40" rx="10" fill="#7ae6dc" opacity="0.68" />
+  <rect x="716" y="414" width="28" height="28" rx="7" fill="#bdf5ef" opacity="0.42" />
+</svg>

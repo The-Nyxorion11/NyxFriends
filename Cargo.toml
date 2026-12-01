@@ -6,7 +6,7 @@ members = ["src-backend"]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-authors = ["NyxFriends contributors"]
+authors = ["NyxFriends contributors, made by Nyxorion"]
 repository = "https://github.com/The-Nyxorion11/NyxFriends"
 
 
