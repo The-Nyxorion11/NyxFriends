@@ -40,7 +40,6 @@
   --accent-soft: rgba(var(--accent-rgb), 0.14);
   --accent-soft-strong: rgba(var(--accent-rgb), 0.24);
   --accent-line: rgba(var(--accent-rgb), 0.4);
-  --accent-glow: rgba(var(--accent-rgb), 0.28);
 
   /* State derived */
   --status-success-soft: rgba(46, 196, 182, 0.14);
@@ -48,19 +47,6 @@
   --status-danger-soft: rgba(239, 71, 111, 0.14);
   --status-neutral: #8a7fa1;
   --status-neutral-soft: rgba(138, 127, 161, 0.14);
-
-  /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #9d4edd 0%, #7258f0 52%, #2ec4b6 100%);
-  --gradient-brand-soft: linear-gradient(135deg, rgba(157, 78, 221, 0.22), rgba(46, 196, 182, 0.12));
-  --gradient-card: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 55%);
-  --gradient-sidebar: linear-gradient(180deg, #1e1730 0%, #171122 100%);
-
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.34);
-  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.48);
-  --shadow-accent: 0 12px 34px rgba(var(--accent-rgb), 0.28);
 
   /* Radii */
   --radius-xs: 6px;
@@ -93,7 +79,6 @@
   --transition: 200ms var(--ease-out);
 
   /* Misc */
-  --focus-ring: 0 0 0 3px rgba(var(--accent-rgb), 0.32);
   --scrollbar-thumb: #3d3059;
   --scrollbar-track: transparent;
 }

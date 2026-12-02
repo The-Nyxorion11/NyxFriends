@@ -1,8 +1,8 @@
 /* App settings: appearance, host information and diagnostics. */
 
-import { api, connectionInfo, describeError, isTauri } from '../core/api.js';
+import { api, connectionInfo, describeError } from '../core/api.js';
 import { icon } from '../core/icons.js';
-import { toast, toastError, toastSuccess } from '../core/ui.js';
+import { toast, toastError } from '../core/ui.js';
 import {
   escapeHtml as esc,
   formatMemoryMb,
@@ -55,10 +55,6 @@ export async function renderAppSettings(container) {
           <h1>App settings</h1>
           <p class="page-subtitle">Appearance, local resources and the connection between this window and the Rust host engine.</p>
         </div>
-        <div class="page-actions">
-          <button class="btn btn-secondary" type="button" data-settings-refresh>${icon('refresh-cw', 16)} Recheck host</button>
-          <button class="btn btn-primary" type="button" data-action="open-api">${icon('code', 16)} API reference</button>
-        </div>
       </header>
 
       <div class="settings-layout">
@@ -90,7 +86,7 @@ export async function renderAppSettings(container) {
                 <span class="toggle-ui" aria-hidden="true"></span>
               </label>
               <label class="toggle-field">
-                <span class="toggle-copy"><span class="field-label">Reduce motion</span><span class="field-hint">Turn off ambient and transition animations.</span></span>
+                <span class="toggle-copy"><span class="field-label">Reduce motion</span><span class="field-hint">Turn off interface animations.</span></span>
                 <input class="toggle-input" type="checkbox" data-setting="reduceMotion" ${appearance.reduceMotion ? 'checked' : ''} />
                 <span class="toggle-ui" aria-hidden="true"></span>
               </label>
@@ -131,7 +127,7 @@ export async function renderAppSettings(container) {
             </dl>
             ${
               connection.available
-                ? `<div class="notice notice-muted">${icon('check-circle', 15)}<p>The host engine is connected. Commands listed in the API reference can be invoked.</p></div>`
+                ? `<div class="notice notice-muted">${icon('check-circle', 15)}<p>The host engine is connected.</p></div>`
                 : `<div class="notice notice-warning">${icon('alert', 15)}<p>This page is not running inside Tauri. Every command will return a “host engine not connected” error until you launch the Tauri app.</p></div>`
             }
           </section>
@@ -144,7 +140,6 @@ export async function renderAppSettings(container) {
             <p class="about-version" id="about-version">Free Minecraft server hosting</p>
             <p class="about-copy">Run Minecraft servers on your own computer. Everything stays local: worlds, backups, logs and configuration.</p>
             <div class="about-links">
-              <button class="btn btn-secondary btn-sm" type="button" data-action="open-api">${icon('code', 15)} API reference</button>
               <button class="btn btn-ghost btn-sm" type="button" data-action="host-details">${icon('circle-help', 15)} Diagnostics</button>
             </div>
             <p class="about-license">MIT licensed · Built with Tauri and Rust</p>
@@ -228,10 +223,6 @@ export async function renderAppSettings(container) {
         node.setAttribute('aria-checked', String(active));
       });
       saveAppearance();
-      return;
-    }
-    if (event.target.closest('[data-settings-refresh]')) {
-      void loadInfo();
       return;
     }
     if (event.target.closest('[data-open-data-folder]')) {

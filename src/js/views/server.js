@@ -511,7 +511,6 @@ function heroMarkup(server) {
 
   return `
     <header class="server-hero">
-      <div class="server-hero-glow" aria-hidden="true"></div>
       <div class="server-hero-top">
         <a class="back-link" href="#/servers">${icon('arrow-left', 15)} All servers</a>
         <div class="server-hero-actions">
