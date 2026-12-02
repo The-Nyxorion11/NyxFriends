@@ -51,6 +51,37 @@ El objetivo de la aplicación es funcionar como un panel de control directo: des
 
 ---
 
+## Objetivos prinicipales
+
+**Objetivos:** 
+
+- [ ] Agregar soporte solo de momento a paper agregamdo su descarga de su .jar.
+- [ ] Iniciando y probando la ejecucion del servidor de paper en local.
+- [ ] Poner el server en ip publica (posiblemente usando un alibreria para su alias).
+- [ ] Probarlo con otras personas.
+      
+**Si todo sale bien sigue:** 
+- [ ] Expandir el soporte a mas servidores .
+- [ ] Hacer ultimos tests.
+- [ ] Publicar la alpha 0.1.0.
+
+---
+
+## Testeos
+
+**Testeos::** 
+
+- [ ] El json se crea y guarda la informacion de los servidores correctamente.
+- [ ] Se descarga los .jars correctamente.
+- [ ] Se ejecuta el .jar y inicia el servidor con las configuraciones puestas desde la iu correctamente.
+- [ ] Se abre a ip publica y se genera el alias de forma automatica.
+- [ ] Se puede tener mas de un servidor sin problemas en el json.
+- [ ] La ui responde correctamente.
+- [ ] Se puede realizar la conexion entre amigos.
+
+---
+
+
 ## Compatibilidad de plataformas (Objetivo)
 
 NyxFriends está siendo desarrollado para funcionar de forma nativa en **Windows** y **Linux**:
