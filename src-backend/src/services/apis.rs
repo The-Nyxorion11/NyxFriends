@@ -1,0 +1,1 @@
+pub const paper_url: &str = "https://api.papermc.io/v2/projects/paper";
