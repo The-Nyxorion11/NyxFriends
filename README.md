@@ -32,7 +32,7 @@ El objetivo de la aplicación es funcionar como un panel de control directo: des
 | :--- | :--- | :--- |
 | **Backend / Core** | **Rust** | Gestión de subprocesos, descargas HTTP, manejo de archivos, túnel/alias y lógica del servidor *(en desarrollo)*. |
 | **Bridge / Runtime** | **Tauri** | Comunicación IPC entre el backend en Rust y la ventana nativa de escritorio. |
-| **Frontend (UI)** | **HTML, CSS, JS** | Interfaz visual del panel de control *(prototipo generado con IA)*. |
+| **Frontend (UI)** | **HTML, CSS, JS** | Interfaz visual del panel de control *(prototipo generado con IA y escogido por su facilidad)*. |
 
 ---
 
@@ -77,7 +77,7 @@ El objetivo de la aplicación es funcionar como un panel de control directo: des
 - [ ] Se abre a ip publica y se genera el alias de forma automatica.
 - [ ] Se puede tener mas de un servidor sin problemas en el json.
 - [ ] La ui responde correctamente.
-- [ ] Se puede realizar la conexion entre amigos.
+- [ ] Se puede realizar la conexion entre amigos premiums y no premiums.
 
 ---
 
