@@ -5,7 +5,7 @@ dist/
 *.local
 src/COMMANDS.md
 src/README.md
-
+connect-frontend
 
 # Rust / Tauri
 target/
