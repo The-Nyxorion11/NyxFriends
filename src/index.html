@@ -14,13 +14,6 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <div class="ambient" aria-hidden="true">
-      <span class="ambient-orb ambient-orb-a"></span>
-      <span class="ambient-orb ambient-orb-b"></span>
-      <span class="ambient-orb ambient-orb-c"></span>
-      <span class="ambient-grid"></span>
-    </div>
-
     <div class="app-shell" id="app-shell">
       <div class="sidebar-scrim" data-action="close-sidebar" aria-hidden="true"></div>
 
@@ -38,7 +31,6 @@
           <a class="nav-item" href="#/servers" data-nav="servers">
             <span class="icon" data-icon="servers" data-size="18"></span>
             <span>Servers</span>
-            <span class="nav-badge" id="nav-server-count" hidden>0</span>
           </a>
           <a class="nav-item" href="#/servers/new" data-nav="create">
             <span class="icon" data-icon="plus" data-size="18"></span>
@@ -50,10 +42,6 @@
             <span class="icon" data-icon="settings" data-size="18"></span>
             <span>App settings</span>
           </a>
-          <button class="nav-item" type="button" data-action="open-api">
-            <span class="icon" data-icon="code" data-size="18"></span>
-            <span>API reference</span>
-          </button>
         </nav>
 
         <div class="sidebar-footer">

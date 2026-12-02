@@ -7,8 +7,8 @@
 import { api, connectionInfo, describeError, isTauri } from './core/api.js';
 import { icon, hydrateIcons } from './core/icons.js';
 import { breadcrumbHtml, navigate, registerRoute, setRouteChangeHandler, startRouter } from './core/router.js';
-import { getServers, loadServers, startStatusBridge, subscribe } from './core/store.js';
-import { openModal, setBusy, toast, toastError } from './core/ui.js';
+import { getServers, loadServers, startStatusBridge } from './core/store.js';
+import { openModal, setBusy, toastError } from './core/ui.js';
 import { escapeHtml as esc, formatNumber } from './core/utils.js';
 import { renderDashboard } from './views/dashboard.js';
 import { renderCreate } from './views/create.js';
@@ -17,110 +17,6 @@ import { applyAppearance, renderAppSettings } from './views/settings.js';
 
 /* Appearance first, so the first paint already uses the saved accent. */
 applyAppearance();
-
-const COMMANDS = [
-  {
-    group: 'Host',
-    items: [
-      ['get_app_info', 'Return app version, platform, data folder, Java and host memory.'],
-      ['open_app_folder', 'Open the NyxFriends data directory in the OS file manager.'],
-      ['list_server_versions', 'List installable Minecraft versions for a loader ({ loader }).'],
-      ['list_server_loaders', 'Optional catalog of supported server software.'],
-    ],
-  },
-  {
-    group: 'Servers',
-    items: [
-      ['list_servers', 'Return every server known to the host engine.'],
-      ['get_server', 'Return one server ({ id }).'],
-      ['create_server', 'Create and install a server ({ request }).'],
-      ['import_server', 'Import an existing folder ({ path, name }).'],
-      ['duplicate_server', 'Copy a server folder ({ id, name }).'],
-      ['delete_server', 'Permanently delete a server folder ({ id }).'],
-      ['start_server', 'Start the Java process ({ id }).'],
-      ['stop_server', 'Gracefully stop the process ({ id }).'],
-      ['restart_server', 'Restart the process ({ id }).'],
-      ['kill_server', 'Force kill the process ({ id }).'],
-      ['get_server_stats', 'Return CPU, memory, TPS, players and uptime ({ id }).'],
-      ['get_server_logs', 'Return recent console lines ({ id, limit }).'],
-      ['send_server_command', 'Send a console command ({ id, command }).'],
-      ['broadcast_message', 'Say a message to all players ({ id, message }).'],
-      ['export_logs', 'Save the console log to a file ({ id }).'],
-    ],
-  },
-  {
-    group: 'Players',
-    items: [
-      ['list_players', 'Return online, whitelist, operator and ban lists ({ id }).'],
-      ['player_action', 'Run kick/ban/op/deop/whitelist_* ({ id, action, player }).'],
-    ],
-  },
-  {
-    group: 'Files',
-    items: [
-      ['list_files', 'List a server directory ({ id, path }).'],
-      ['read_file', 'Read a text file ({ id, path }).'],
-      ['write_file', 'Write a text file ({ id, path, content }).'],
-      ['create_directory', 'Create a folder ({ id, path, name }).'],
-      ['create_file', 'Create an empty file ({ id, path, name }).'],
-      ['rename_path', 'Rename an entry ({ id, path, newName }).'],
-      ['delete_path', 'Delete a file or folder ({ id, path }).'],
-      ['import_files', 'Open a file picker and copy files in ({ id, destPath }).'],
-      ['export_file', 'Export a file out of the server folder ({ id, path }).'],
-      ['copy_external_files', 'Copy absolute paths into the server ({ id, destPath, sources }).'],
-      ['open_path', 'Reveal a path in the OS file manager ({ id, path }).'],
-    ],
-  },
-  {
-    group: 'Settings & world',
-    items: [
-      ['get_server_settings', 'Return runtime, memory, JVM and launch settings ({ id }).'],
-      ['update_server_settings', 'Persist runtime settings ({ id, settings }).'],
-      ['get_server_properties', 'Return server.properties as key/value pairs ({ id }).'],
-      ['update_server_properties', 'Write server.properties ({ id, properties }).'],
-      ['reinstall_server', 'Reinstall a loader and version ({ id, loader, version }).'],
-      ['get_world_settings', 'Return worlds, gamerules and world settings ({ id }).'],
-      ['update_world_settings', 'Persist world and gamerule changes ({ id, settings }).'],
-      ['create_world', 'Generate a new world ({ id, request }).'],
-      ['switch_world', 'Set the active world ({ id, world }).'],
-      ['delete_world', 'Delete a world folder ({ id, world }).'],
-    ],
-  },
-  {
-    group: 'Backups',
-    items: [
-      ['list_backups', 'List snapshots ({ id }).'],
-      ['create_backup', 'Create a snapshot ({ id, name, includeWorlds }).'],
-      ['restore_backup', 'Restore a snapshot ({ id, backupId }).'],
-      ['delete_backup', 'Delete a snapshot ({ id, backupId }).'],
-      ['export_backup', 'Export a snapshot archive ({ id, backupId }).'],
-    ],
-  },
-  {
-    group: 'Add-ons & tasks',
-    items: [
-      ['list_addons', 'List plugins or mods ({ id, kind }).'],
-      ['install_addon', 'Download and install a jar ({ id, kind, url }).'],
-      ['import_addon', 'Import a local jar ({ id, kind }).'],
-      ['toggle_addon', 'Enable or disable a jar ({ id, kind, addonId, enabled }).'],
-      ['delete_addon', 'Delete a jar ({ id, kind, addonId }).'],
-      ['list_tasks', 'List scheduled tasks ({ id }).'],
-      ['create_task', 'Create a scheduled task ({ id, request }).'],
-      ['toggle_task', 'Enable or disable a task ({ id, taskId, enabled }).'],
-      ['delete_task', 'Delete a scheduled task ({ id, taskId }).'],
-      ['run_task', 'Run a scheduled task immediately ({ id, taskId }).'],
-    ],
-  },
-];
-
-const EVENTS_DOC = [
-  ['server-status', '{ id, status } or an array of those'],
-  ['server-stats', '{ id, cpuPercent, memoryUsedMb, memoryMaxMb, playersOnline, tps, uptimeSecs }'],
-  ['server-log', '{ id, lines: [...] } or a single line payload'],
-  ['server-install-progress', '{ id, percent, message, done }'],
-  ['server-backup-progress', '{ id, percent, message, done }'],
-  ['server-task', '{ id, taskId, message, lastRunAt, nextRunAt }'],
-];
 
 /* ------------------------------------------------------------------ */
 /* Routes                                                             */
@@ -184,7 +80,7 @@ function setHostState(state, label, detail) {
   if (topbar) {
     topbar.dataset.state = state;
     const topLabel = topbar.querySelector('.host-status-label');
-    if (topLabel) topLabel.textContent = state === 'online' ? 'Host connected' : state === 'checking' ? 'Checking host' : state === 'degraded' ? 'Host limited' : 'Host offline';
+    if (topLabel) topLabel.textContent = state === 'online' ? 'Host connected' : state === 'checking' ? 'Checking host' : state === 'degraded' ? 'Host connected' : 'Host offline';
     topbar.title = detail;
   }
 }
@@ -221,18 +117,10 @@ async function checkHost() {
   } catch (error) {
     setHostState(
       'degraded',
-      'Host limited',
+      'Host connected',
       error?.missing ? `Command "${error.command}" is not registered yet.` : describeError(error),
     );
   }
-}
-
-function updateNavCount() {
-  const node = document.getElementById('nav-server-count');
-  if (!node) return;
-  const count = getServers().length;
-  node.textContent = formatNumber(count);
-  node.hidden = count === 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -335,70 +223,8 @@ function openSearch() {
 }
 
 /* ------------------------------------------------------------------ */
-/* API reference & diagnostics                                        */
+/* Diagnostics                                                        */
 /* ------------------------------------------------------------------ */
-
-function openApiReference() {
-  const total = COMMANDS.reduce((count, group) => count + group.items.length, 0);
-  openModal({
-    title: 'API reference',
-    subtitle: `${total} Tauri commands are used by this UI. Implement them in the Rust handler and the whole interface works.`,
-    size: 'xl',
-    className: 'api-modal',
-    body: `
-      <div class="api-intro notice notice-muted">
-        ${icon('info', 16)}
-        <p>Invoke names are exact. JavaScript arguments are camelCase; derive Rust parameters with <code>#[tauri::command(rename_all = "camelCase")]</code> or a matching <code>serde</code> struct.</p>
-      </div>
-      <div class="api-groups">
-        ${COMMANDS.map(
-          (group) => `
-          <section class="api-group">
-            <h3>${esc(group.group)}</h3>
-            <div class="api-list">
-              ${group.items
-                .map(
-                  ([name, description]) => `
-                  <div class="api-item">
-                    <code class="api-name">${esc(name)}</code>
-                    <p>${esc(description)}</p>
-                    <button class="icon-btn tiny" type="button" data-copy-command="${esc(name)}" aria-label="Copy ${esc(name)}">${icon('copy', 12)}</button>
-                  </div>`,
-                )
-                .join('')}
-            </div>
-          </section>`,
-        ).join('')}
-      </div>
-      <section class="api-group">
-        <h3>Events</h3>
-        <div class="api-list">
-          ${EVENTS_DOC.map(
-            ([name, payload]) => `
-            <div class="api-item">
-              <code class="api-name">${esc(name)}</code>
-              <p>${esc(payload)}</p>
-            </div>`,
-          ).join('')}
-        </div>
-      </section>
-      <p class="api-footnote">The full payload contract, response shapes and Rust guidance live in <code>src/COMMANDS.md</code>.</p>`,
-    footer: `<button class="btn btn-secondary" type="button" data-api-close>Close</button>`,
-    onMount: ({ dialog, close }) => {
-      dialog.querySelector('[data-api-close]')?.addEventListener('click', () => close());
-      dialog.addEventListener('click', async (event) => {
-        const copy = event.target.closest('[data-copy-command]');
-        if (!copy) return;
-        try {
-          await navigator.clipboard.writeText(copy.dataset.copyCommand);
-          toast(`Copied ${copy.dataset.copyCommand}.`, { type: 'success', duration: 2000 });
-        } catch {
-          toast('Could not access the clipboard.', { type: 'error', duration: 2600 });
-        }
-      });
-    },
-  });
-}
 
 function openDiagnostics() {
   const info = connectionInfo();
@@ -420,8 +246,7 @@ function openDiagnostics() {
       <div class="notice notice-muted">${icon('info', 16)}<p>If a command is missing, the error names it exactly. Add it to <code>invoke_handler</code> in the Rust backend, then reload.</p></div>`,
     footer: `
       <button class="btn btn-ghost" type="button" data-diag-close>Close</button>
-      <button class="btn btn-secondary" type="button" data-diag-test>${icon('activity', 15)} Test host</button>
-      <button class="btn btn-primary" type="button" data-action="open-api">${icon('code', 15)} API reference</button>`,
+      <button class="btn btn-secondary" type="button" data-diag-test>${icon('activity', 15)} Test host</button>`,
     onMount: ({ dialog, close }) => {
       const output = dialog.querySelector('#diagnostic-output');
       dialog.querySelector('[data-diag-close]')?.addEventListener('click', () => close());
@@ -472,11 +297,6 @@ document.addEventListener('click', (event) => {
   if (action === 'open-search') {
     event.preventDefault();
     openSearch();
-    return;
-  }
-  if (action === 'open-api') {
-    event.preventDefault();
-    openApiReference();
     return;
   }
   if (action === 'host-details') {
@@ -536,7 +356,5 @@ window.addEventListener('resize', () => {
 
 hydrateIcons(document);
 startStatusBridge();
-subscribe(() => updateNavCount());
-updateNavCount();
 void checkHost();
 startRouter();

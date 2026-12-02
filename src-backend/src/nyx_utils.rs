@@ -20,3 +20,8 @@ pub fn get_main_path()-> Option<PathBuf>{
     }
 
 }
+
+pub fn get_json_path()-> Option<PathBuf>{
+    let path = get_main_path().unwrap().join("nyxfriendsservers").join("servers.json");
+    Some(path)
+}

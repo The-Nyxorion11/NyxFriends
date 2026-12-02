@@ -268,8 +268,7 @@ export function hueFor(value) {
 
 export function avatarGradient(seed) {
   const hue = hueFor(seed);
-  const hue2 = (hue + 52) % 360;
-  return `linear-gradient(140deg, hsl(${hue} 70% 56%), hsl(${hue2} 68% 44%))`;
+  return `hsl(${hue} 62% 48%)`;
 }
 
 export function debounce(fn, wait = 200) {

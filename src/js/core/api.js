@@ -202,9 +202,6 @@ export const api = {
   async createServer(request) {
     return normalizeServerResponse(await invokeCommand('create_server', { request }));
   },
-  async importServer(path, name = null) {
-    return normalizeServerResponse(await invokeCommand('import_server', { path, name }));
-  },
   async duplicateServer(id, name = null) {
     return normalizeServerResponse(await invokeCommand('duplicate_server', { id, name }));
   },
